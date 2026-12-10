@@ -15,6 +15,7 @@ enableGitInfo = true
   ShowReadingTime = true
   ShowShareButtons = true
   ShowPostNavLinks = true
+  ShowToc = true
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
   ShowWordCount = true

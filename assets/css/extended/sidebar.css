@@ -1,0 +1,164 @@
+/* ============ 三栏布局 ============ */
+.main:has(.post-layout) {
+    max-width: 1320px;
+}
+
+.post-layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 220px;
+    gap: 32px;
+    align-items: start;
+}
+
+.post-layout .post-single {
+    min-width: 0;
+}
+
+/* 桌面端用左侧目录，隐藏正文顶部的折叠目录 */
+.post-layout details.toc {
+    display: none;
+}
+
+/* ============ 侧栏通用 ============ */
+.sidebar-left,
+.sidebar-right {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    font-size: 14px;
+    line-height: 1.6;
+    max-height: calc(100vh - var(--header-height) - 48px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.sidebar-box {
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    background: var(--code-bg);
+    border-radius: var(--radius);
+}
+
+.sidebar-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--secondary);
+    text-transform: uppercase;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ============ 左侧目录 ============ */
+.sidebar-toc ul {
+    list-style: none;
+    padding-inline-start: 0;
+    margin: 0;
+}
+
+.sidebar-toc ul ul {
+    padding-inline-start: 14px;
+}
+
+.sidebar-toc li {
+    margin: 6px 0;
+}
+
+.sidebar-toc a {
+    color: var(--secondary);
+    font-size: 13px;
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-toc a:hover {
+    color: var(--primary);
+}
+
+/* ============ 右侧热门文章 ============ */
+.sidebar-post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-post-list li {
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.sidebar-post-list li:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.sidebar-post-list a {
+    color: var(--content);
+    font-size: 13px;
+    display: block;
+    line-height: 1.45;
+}
+
+.sidebar-post-list a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+.sidebar-post-date {
+    display: block;
+    color: var(--secondary);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* ============ 标签 / 分类 ============ */
+.sidebar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.sidebar-tags a {
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 3px 10px;
+    font-size: 12px;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+.sidebar-tags a:hover {
+    color: var(--primary);
+    border-color: var(--secondary);
+}
+
+.sidebar-tags sup {
+    font-size: 9px;
+    margin-inline-start: 3px;
+    color: var(--secondary);
+}
+
+/* ============ 窄屏回退：单栏 + 顶部折叠目录 ============ */
+@media (max-width: 1180px) {
+    .main:has(.post-layout) {
+        max-width: calc(var(--main-width) + var(--gap) * 2);
+    }
+
+    .post-layout {
+        display: block;
+    }
+
+    .sidebar-left,
+    .sidebar-right {
+        display: none;
+    }
+
+    /* 窄屏恢复正文顶部的折叠目录 */
+    .post-layout details.toc {
+        display: block;
+    }
+}

@@ -1,6 +1,6 @@
 ---
 title: "Lesson 01 · 最小 Agent Loop：一个 while 循环就是全部骨架"
-date: 2026-12-10T11:00:00+08:00
+date: 2026-12-10T10:50:00+08:00
 tags: ["Agent", "LLM", "TypeScript", "教程"]
 categories: ["Agent 开发"]
 summary: "剥掉所有产品包装，用不到 200 行代码，让模型自己决定 list → read → 回答——最小 Agent Loop 的完整拆解。"
